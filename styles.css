@@ -1,0 +1,976 @@
+/* ==========================================================================
+   TRAVELGO - HOJA DE ESTILOS (Regla 60-30-10 & Principios HCI)
+   60% Blanco dominante (#FFFFFF / #F8FAFC)
+   30% Azul petróleo (#0E4D64 / #13637F)
+   10% Naranja vibrante de acento (#F97316 / #EA580C)
+   ========================================================================== */
+
+:root {
+  /* Regla 60-30-10 */
+  --bg-dominant: #FFFFFF;         /* 60% Blanco puro */
+  --bg-subtle: #F4F8F9;           /* Blanco matizado limpio */
+  --petrol-primary: #0E4D64;      /* 30% Azul petróleo principal */
+  --petrol-dark: #093647;         /* Azul petróleo profundo */
+  --petrol-tint: #E6F2F5;         /* Tinte suave azul petróleo */
+  --accent-orange: #F97316;       /* 10% Naranja acento */
+  --accent-orange-hover: #EA580C; /* Naranja accesible en hover */
+  --accent-orange-tint: #FFF7ED;  /* Fondo sutil naranja */
+
+  /* Neutrales y Semánticos (Contraste WCAG AA+) */
+  --text-main: #102A36;
+  --text-muted: #4A6572;
+  --border-color: #D5E2E8;
+  --success: #15803D;
+  --success-bg: #DCFCE7;
+  --danger: #B91C1C;
+  --danger-bg: #FEE2E2;
+
+  /* Tipografía y geometría */
+  --font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --shadow-sm: 0 2px 6px rgba(14, 77, 100, 0.07);
+  --shadow-md: 0 8px 20px rgba(14, 77, 100, 0.11);
+  --transition: 0.2s ease;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-family);
+  background-color: var(--bg-dominant);
+  color: var(--text-main);
+  line-height: 1.55;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent-orange);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  top: -50px;
+  left: 16px;
+  background: var(--petrol-primary);
+  color: var(--bg-dominant);
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  text-decoration: none;
+  z-index: 1000;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+.container {
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ==========================================================================
+   ENCABEZADO Y NAVEGACIÓN ENFOCADA (30% Azul Petróleo)
+   ========================================================================== */
+.site-header {
+  background-color: var(--petrol-primary);
+  color: var(--bg-dominant);
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  box-shadow: var(--shadow-sm);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 68px;
+  gap: 16px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--bg-dominant);
+  font-size: 1.35rem;
+}
+
+.brand-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  background-color: var(--accent-orange);
+  color: var(--bg-dominant);
+  border-radius: var(--radius-sm);
+  font-size: 1.2rem;
+}
+
+.nav-list {
+  display: flex;
+  list-style: none;
+  gap: 8px;
+}
+
+.nav-tab {
+  background: transparent;
+  border: 1px solid transparent;
+  color: rgba(255, 255, 255, 0.9);
+  font-family: inherit;
+  font-size: 0.93rem;
+  font-weight: 600;
+  padding: 9px 14px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.nav-tab:hover {
+  background-color: var(--petrol-dark);
+  color: var(--bg-dominant);
+}
+
+.nav-tab.active {
+  background-color: var(--bg-dominant);
+  color: var(--petrol-primary);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.nav-toggle {
+  display: none;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: var(--bg-dominant);
+  font-size: 1.35rem;
+  padding: 6px 11px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   BANNER DE SEGMENTO (Priorización de Contenido)
+   ========================================================================== */
+.segment-banner {
+  background: linear-gradient(135deg, var(--petrol-primary) 0%, var(--petrol-dark) 100%);
+  color: var(--bg-dominant);
+  padding: 32px 0;
+  margin-bottom: 28px;
+}
+
+.banner-flex {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.segment-pill {
+  display: inline-block;
+  background-color: rgba(249, 115, 22, 0.22);
+  border: 1px solid var(--accent-orange);
+  color: #FFEDD5;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.segment-banner h1 {
+  font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+  line-height: 1.2;
+  margin-bottom: 6px;
+}
+
+.segment-banner p {
+  color: rgba(255, 255, 255, 0.88);
+  max-width: 62ch;
+  font-size: 0.98rem;
+}
+
+.banner-counters {
+  display: flex;
+  gap: 12px;
+}
+
+.counter-box {
+  background-color: var(--bg-dominant);
+  color: var(--petrol-primary);
+  padding: 12px 18px;
+  border-radius: var(--radius-md);
+  border-bottom: 4px solid var(--accent-orange);
+  text-align: center;
+  min-width: 118px;
+}
+
+.counter-box strong {
+  display: block;
+  font-size: 1.35rem;
+  line-height: 1.15;
+}
+
+.counter-box span {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   LAYOUT DE ESPACIO DE TRABAJO (60% Blanco Dominante)
+   ========================================================================== */
+.workspace-layout {
+  display: grid;
+  grid-template-columns: 1fr 350px;
+  gap: 24px;
+  align-items: start;
+  padding-bottom: 56px;
+}
+
+.primary-column {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+}
+
+/* ==========================================================================
+   BOTONES Y CONTROLES (10% Naranja Acento)
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.btn-sm {
+  padding: 7px 12px;
+  font-size: 0.83rem;
+}
+
+.btn-full {
+  width: 100%;
+}
+
+.btn-primary {
+  background-color: var(--accent-orange);
+  color: var(--bg-dominant);
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-orange-hover);
+}
+
+.btn-secondary {
+  background-color: var(--petrol-primary);
+  color: var(--bg-dominant);
+}
+
+.btn-secondary:hover {
+  background-color: var(--petrol-dark);
+}
+
+.btn-outline {
+  background-color: var(--bg-dominant);
+  color: var(--petrol-primary);
+  border-color: var(--petrol-primary);
+}
+
+.btn-outline:hover {
+  background-color: var(--petrol-tint);
+}
+
+.btn-danger-ghost {
+  background-color: transparent;
+  color: var(--danger);
+  border-color: var(--border-color);
+}
+
+.btn-danger-ghost:hover {
+  background-color: var(--danger-bg);
+  border-color: var(--danger);
+}
+
+/* ==========================================================================
+   FILTROS Y CLASIFICACIÓN MÚLTIPLE
+   ========================================================================== */
+.filter-panel {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  background-color: var(--bg-subtle);
+  padding: 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+}
+
+.filter-field label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--petrol-primary);
+  margin-bottom: 5px;
+}
+
+.filter-field input,
+.filter-field select,
+.form-group input,
+.form-group select,
+.inline-add-form input,
+.expense-form input,
+.expense-form select,
+.budget-limit-control input {
+  width: 100%;
+  padding: 9px 11px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-dominant);
+  font-family: inherit;
+  font-size: 0.88rem;
+  color: var(--text-main);
+}
+
+/* Chips de Intereses (Viajeros Independientes) */
+.interest-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  background-color: var(--bg-subtle);
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+}
+
+.interest-label {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--petrol-primary);
+  margin-right: 4px;
+}
+
+.interest-chip {
+  background-color: var(--bg-dominant);
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+  padding: 7px 13px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.interest-chip:hover {
+  border-color: var(--petrol-primary);
+}
+
+.interest-chip.active {
+  background-color: var(--petrol-primary);
+  color: var(--bg-dominant);
+  border-color: var(--petrol-primary);
+}
+
+/* ==========================================================================
+   TARJETAS DE DESTINOS Y ALOJAMIENTOS (Revelación Progresiva)
+   ========================================================================== */
+.section-block-header h2 {
+  font-size: 1.25rem;
+  color: var(--petrol-primary);
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+  gap: 18px;
+}
+
+.travel-card {
+  background-color: var(--bg-dominant);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.travel-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+.card-media {
+  position: relative;
+  height: 155px;
+  background-color: var(--petrol-tint);
+  overflow: hidden;
+}
+
+.card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.price-badge {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  background-color: var(--petrol-primary);
+  color: var(--bg-dominant);
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 5px 11px;
+  border-radius: var(--radius-sm);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+.tag-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background-color: var(--bg-dominant);
+  color: var(--petrol-primary);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 4px 9px;
+  border-radius: 6px;
+}
+
+.card-body {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.card-title {
+  font-size: 1.08rem;
+  color: var(--petrol-primary);
+  margin-bottom: 4px;
+}
+
+.card-meta {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+.card-summary {
+  font-size: 0.88rem;
+  color: var(--text-main);
+  margin-bottom: 12px;
+}
+
+/* Detalle revelable (HCI: Revelación) */
+.card-reveal-box {
+  background-color: var(--bg-subtle);
+  border-left: 3px solid var(--accent-orange);
+  padding: 10px 12px;
+  border-radius: 6px;
+  font-size: 0.83rem;
+  margin-bottom: 12px;
+}
+
+.card-reveal-box ul {
+  padding-left: 16px;
+  margin-top: 4px;
+  color: var(--text-muted);
+}
+
+.card-actions {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-color);
+}
+
+.card-actions .btn {
+  flex: 1;
+}
+
+.btn-fav-active {
+  background-color: var(--accent-orange-tint);
+  color: var(--accent-orange-hover);
+  border-color: var(--accent-orange);
+}
+
+/* ==========================================================================
+   PANELES SECUNDARIOS (Comparador, Favoritos, Itinerario, Presupuesto)
+   ========================================================================== */
+.panel-card {
+  background-color: var(--bg-dominant);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.panel-header h2 {
+  font-size: 1.18rem;
+  color: var(--petrol-primary);
+}
+
+.panel-sub {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+}
+
+.empty-hint {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  background-color: var(--bg-subtle);
+  padding: 14px;
+  border-radius: var(--radius-sm);
+  text-align: center;
+}
+
+/* Tabla de comparación */
+.compare-table-wrapper {
+  overflow-x: auto;
+}
+
+.compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+.compare-table th,
+.compare-table td {
+  border: 1px solid var(--border-color);
+  padding: 10px 12px;
+  text-align: left;
+}
+
+.compare-table th {
+  background-color: var(--petrol-tint);
+  color: var(--petrol-primary);
+}
+
+/* Favoritos */
+.saved-pills-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.saved-pill-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background-color: var(--petrol-tint);
+  border: 1px solid var(--petrol-primary);
+  color: var(--petrol-primary);
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.saved-pill-item button {
+  background: none;
+  border: none;
+  color: var(--danger);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Actividades Familiares */
+.activities-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 12px;
+}
+
+.activity-item {
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-subtle);
+  border-radius: var(--radius-sm);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.age-pill {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--accent-orange-hover);
+  background-color: var(--accent-orange-tint);
+  padding: 2px 8px;
+  border-radius: 999px;
+  margin-bottom: 4px;
+}
+
+/* Listas Editables (Itinerario Familiar y Ruta Independiente) */
+.inline-add-form {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr auto;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.editable-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.editable-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+  border-left: 4px solid var(--petrol-primary);
+  padding: 11px 14px;
+  border-radius: var(--radius-sm);
+}
+
+.editable-row-content {
+  flex: 1;
+  min-width: 200px;
+}
+
+.editable-row-content strong {
+  color: var(--petrol-primary);
+  display: block;
+  font-size: 0.93rem;
+}
+
+.editable-row-content span {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.row-controls {
+  display: flex;
+  gap: 6px;
+}
+
+/* Presupuesto y Gastos (Pantalla 3) */
+.budget-limit-control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--petrol-primary);
+}
+
+.budget-limit-control input {
+  width: 115px;
+}
+
+.budget-summary-box {
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 14px;
+  margin-bottom: 16px;
+}
+
+.budget-metrics {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 10px;
+  font-size: 0.92rem;
+}
+
+.text-accent {
+  color: var(--accent-orange-hover);
+}
+
+.progress-track {
+  width: 100%;
+  height: 12px;
+  background-color: #DCE7EC;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background-color: var(--petrol-primary);
+  transition: width 0.3s ease, background-color 0.3s ease;
+}
+
+.progress-fill.warning {
+  background-color: var(--accent-orange);
+}
+
+.progress-fill.over {
+  background-color: var(--danger);
+}
+
+.expense-form {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 0.9fr auto;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.expenses-list {
+  list-style: none;
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.expense-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 9px 12px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  font-size: 0.88rem;
+}
+
+/* ==========================================================================
+   PANEL LATERAL DE IA SIMULADA EXPLICABLE
+   ========================================================================== */
+.ai-sidebar {
+  position: sticky;
+  top: 88px;
+}
+
+.ai-card {
+  background-color: var(--bg-dominant);
+  border: 2px solid var(--petrol-primary);
+  border-top: 6px solid var(--accent-orange);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  box-shadow: var(--shadow-md);
+}
+
+.ai-tag {
+  display: inline-block;
+  background-color: var(--petrol-tint);
+  color: var(--petrol-primary);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.ai-card h2 {
+  font-size: 1.15rem;
+  color: var(--petrol-primary);
+  margin-bottom: 6px;
+}
+
+.ai-intro {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+}
+
+.ai-form .form-group {
+  margin-bottom: 12px;
+}
+
+.ai-form label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--petrol-primary);
+  margin-bottom: 4px;
+}
+
+.ai-result-box {
+  margin-top: 16px;
+  padding: 14px;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  font-size: 0.86rem;
+}
+
+.ai-result-box h3 {
+  color: var(--petrol-primary);
+  font-size: 0.98rem;
+  margin-bottom: 6px;
+}
+
+.ai-explanation {
+  background-color: var(--accent-orange-tint);
+  border-left: 3px solid var(--accent-orange);
+  padding: 8px 10px;
+  border-radius: 4px;
+  margin: 10px 0;
+  font-size: 0.82rem;
+  color: var(--text-main);
+}
+
+.ai-decision-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.ai-decision-bar .btn {
+  flex: 1;
+  font-size: 0.78rem;
+  padding: 7px 8px;
+}
+
+.ai-modify-box {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border-color);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Errores y Toast */
+.error-msg {
+  display: block;
+  color: var(--danger);
+  font-size: 0.8rem;
+  min-height: 16px;
+  margin-top: 2px;
+}
+
+.toast-region {
+  position: fixed;
+  top: 80px;
+  right: 20px;
+  z-index: 500;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.toast {
+  background-color: var(--petrol-primary);
+  color: var(--bg-dominant);
+  border-left: 4px solid var(--accent-orange);
+  padding: 11px 16px;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-md);
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+
+/* Footer */
+.site-footer {
+  background-color: var(--petrol-primary);
+  color: rgba(255, 255, 255, 0.9);
+  padding: 28px 0;
+  font-size: 0.86rem;
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN
+   ========================================================================== */
+@media (max-width: 980px) {
+  .workspace-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .ai-sidebar {
+    position: static;
+  }
+
+  .filter-panel {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .nav-toggle {
+    display: inline-block;
+  }
+
+  .main-nav {
+    display: none;
+    position: absolute;
+    top: 68px;
+    left: 0;
+    right: 0;
+    background-color: var(--petrol-primary);
+    padding: 14px 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
+  }
+
+  .main-nav.open {
+    display: block;
+  }
+
+  .nav-list {
+    flex-direction: column;
+  }
+
+  .nav-tab {
+    width: 100%;
+    text-align: left;
+  }
+
+  .filter-panel,
+  .inline-add-form,
+  .expense-form {
+    grid-template-columns: 1fr;
+  }
+}

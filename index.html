@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="TravelGo - Planificación de viajes turísticos adaptada a estudiantes universitarios, familias con niños y viajeros independientes.">
+  <title>TravelGo | Planifica tu viaje a tu medida</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+
+  <!-- Encabezado y Navegación Enfocada (30% Azul Petróleo) -->
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <a href="#estudiantes" class="brand" data-view-trigger="estudiantes" aria-label="TravelGo Inicio">
+        <span class="brand-logo" aria-hidden="true">✈</span>
+        <span class="brand-name">Travel<strong>Go</strong></span>
+      </a>
+
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Abrir menú de segmentos">
+        ☰
+      </button>
+
+      <nav id="main-nav" class="main-nav" role="navigation" aria-label="Segmentos de viaje">
+        <ul class="nav-list">
+          <li>
+            <button type="button" class="nav-tab active" data-view="estudiantes" aria-current="page">
+              🎓 Estudiantes Universitarios
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-tab" data-view="familias">
+              👨‍👩‍👧‍👦 Familias con Niños
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-tab" data-view="independientes">
+              🧭 Viajeros Independientes
+            </button>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Notificaciones de Visibilidad del Estado del Sistema -->
+  <div id="toast-region" class="toast-region" role="status" aria-live="polite"></div>
+
+  <main id="main-content" class="main-content">
+
+    <!-- ======================================================================
+         PANTALLA 1: ESTUDIANTES UNIVERSITARIOS
+         ====================================================================== -->
+    <section id="view-estudiantes" class="view-section active" aria-labelledby="heading-estudiantes">
+      <div class="segment-banner">
+        <div class="container banner-flex">
+          <div>
+            <span class="segment-pill">Modo Universitario · Tarifas con Carné y Escapadas Cortas</span>
+            <h1 id="heading-estudiantes">Viaja más gastando menos entre ciclos</h1>
+            <p>Filtra paquetes económicos en soles, compara beneficios estudiantiles y guarda tus escapadas favoritas.</p>
+          </div>
+          <div class="banner-counters">
+            <div class="counter-box">
+              <strong id="fav-count">0</strong>
+              <span>Favoritos</span>
+            </div>
+            <div class="counter-box">
+              <strong id="compare-count">0</strong>
+              <span>En comparación</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container workspace-layout">
+        <!-- Columna Principal: Buscador, Filtros, Tarjetas y Comparador -->
+        <div class="primary-column">
+          <!-- Buscador y Clasificación Múltiple -->
+          <div class="filter-panel" role="search" aria-label="Filtros de paquetes para estudiantes">
+            <div class="filter-field search-field">
+              <label for="stu-search">Buscar destino o actividad</label>
+              <input type="search" id="stu-search" placeholder="Ej. Lunahuaná, Paracas, Huaraz, Cusco...">
+            </div>
+            <div class="filter-field">
+              <label for="stu-budget">Presupuesto máximo (S/)</label>
+              <select id="stu-budget">
+                <option value="9999">Cualquier presupuesto</option>
+                <option value="250">Hasta S/ 250</option>
+                <option value="450">Hasta S/ 450</option>
+                <option value="700">Hasta S/ 700</option>
+              </select>
+            </div>
+            <div class="filter-field">
+              <label for="stu-location">Ubicación / Región</label>
+              <select id="stu-location">
+                <option value="todas">Todas las regiones</option>
+                <option value="Lima y alrededores">Lima y alrededores</option>
+                <option value="Costa Sur">Costa Sur (Ica)</option>
+                <option value="Sierra">Sierra (Áncash / Cusco)</option>
+                <option value="Selva">Selva Central</option>
+              </select>
+            </div>
+            <div class="filter-field">
+              <label for="stu-duration">Duración del viaje</label>
+              <select id="stu-duration">
+                <option value="todas">Cualquier duración</option>
+                <option value="Full Day">Full Day (1 día)</option>
+                <option value="2 días / 1 noche">2 días / 1 noche</option>
+                <option value="3 días / 2 noches">3 días / 2 noches</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Grid de Tarjetas de Destinos -->
+          <div id="stu-destinations-grid" class="cards-grid" aria-live="polite"></div>
+
+          <!-- Panel de Comparación de Paquetes -->
+          <section class="panel-card" aria-labelledby="compare-heading">
+            <div class="panel-header">
+              <div>
+                <h2 id="compare-heading">Comparador de Paquetes Turísticos</h2>
+                <p class="panel-sub">Selecciona hasta 3 destinos en las tarjetas superiores para contrastar precios y beneficios.</p>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm" id="clear-compare-btn">Limpiar comparación</button>
+            </div>
+            <div id="compare-container" class="compare-table-wrapper">
+              <p class="empty-hint">Aún no has agregado paquetes para comparar. Usa el botón <strong>"+ Comparar"</strong> en cualquier tarjeta.</p>
+            </div>
+          </section>
+
+          <!-- Panel de Favoritos Guardados -->
+          <section class="panel-card" aria-labelledby="fav-heading">
+            <div class="panel-header">
+              <div>
+                <h2 id="fav-heading">Mis Destinos Favoritos</h2>
+                <p class="panel-sub">Guarda opciones para compartir con tu grupo de estudios.</p>
+              </div>
+            </div>
+            <div id="favorites-list" class="saved-pills-grid">
+              <p class="empty-hint">No tienes destinos guardados todavía.</p>
+            </div>
+          </section>
+        </div>
+
+        <!-- Columna Lateral: Asistente de IA Simulado (Estudiantes) -->
+        <aside class="ai-sidebar" aria-labelledby="ai-stu-title">
+          <div class="ai-card">
+            <div class="ai-badge-row">
+              <span class="ai-tag">🤖 Simulación de IA · Recomendador Económico</span>
+            </div>
+            <h2 id="ai-stu-title">Asistente de Ahorro Universitario</h2>
+            <p class="ai-intro">Indica tu presupuesto disponible y días libres para recibir una propuesta optimizada con explicación transparente.</p>
+
+            <form id="ai-stu-form" class="ai-form" novalidate>
+              <div class="form-group">
+                <label for="ai-stu-budget-input">Presupuesto disponible (S/)</label>
+                <input type="number" id="ai-stu-budget-input" min="80" max="2000" value="300" required>
+                <span class="error-msg" id="ai-stu-budget-err"></span>
+              </div>
+              <div class="form-group">
+                <label for="ai-stu-pref">Prioridad del viaje</label>
+                <select id="ai-stu-pref">
+                  <option value="aventura">Aventura y naturaleza</option>
+                  <option value="playa">Playa y descanso</option>
+                  <option value="cultura">Cultura y fotografía</option>
+                </select>
+              </div>
+              <button type="submit" class="btn btn-primary btn-full">Generar recomendación económica</button>
+            </form>
+
+            <div id="ai-stu-output" class="ai-result-box" hidden></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         PANTALLA 2: FAMILIAS CON NIÑOS
+         ====================================================================== -->
+    <section id="view-familias" class="view-section" hidden aria-labelledby="heading-familias">
+      <div class="segment-banner">
+        <div class="container banner-flex">
+          <div>
+            <span class="segment-pill">Modo Familiar · Seguridad, Comodidad y Ritmo Tranquilo</span>
+            <h1 id="heading-familias">Viajes pensados para disfrutar con niños</h1>
+            <p>Encuentra alojamientos equipados, filtra actividades seguras por edad y organiza tu itinerario familiar sin contratiempos.</p>
+          </div>
+          <div class="banner-counters">
+            <div class="counter-box">
+              <strong id="fam-itin-count">2</strong>
+              <span>Actividades en itinerario</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container workspace-layout">
+        <div class="primary-column">
+          <!-- Filtros Familiares -->
+          <div class="filter-panel" role="search" aria-label="Filtros familiares">
+            <div class="filter-field">
+              <label for="fam-location">Ubicación</label>
+              <select id="fam-location">
+                <option value="todas">Todas las ubicaciones</option>
+                <option value="Cieneguilla">Cieneguilla (Campo)</option>
+                <option value="Paracas">Paracas (Playa tranquila)</option>
+                <option value="Valle Sagrado">Valle Sagrado (Cusco)</option>
+                <option value="Oxapampa">Oxapampa (Naturaleza)</option>
+              </select>
+            </div>
+            <div class="filter-field">
+              <label for="fam-capacity">Capacidad mínima</label>
+              <select id="fam-capacity">
+                <option value="2">2+ personas</option>
+                <option value="4" selected>4+ personas (Familia estándar)</option>
+                <option value="6">6+ personas (Familia extendida)</option>
+              </select>
+            </div>
+            <div class="filter-field">
+              <label for="fam-service">Servicio indispensable</label>
+              <select id="fam-service">
+                <option value="todos">Cualquier servicio</option>
+                <option value="Piscina temperada">Piscina temperada</option>
+                <option value="Zona de juegos">Zona de juegos</option>
+                <option value="Cocina equipada">Cocina equipada</option>
+                <option value="Menú infantil">Menú infantil</option>
+              </select>
+            </div>
+            <div class="filter-field">
+              <label for="fam-age">Edad de los niños</label>
+              <select id="fam-age">
+                <option value="todas">Todas las edades</option>
+                <option value="0-5 años">Primera infancia (0 - 5 años)</option>
+                <option value="6-11 años">Escolares (6 - 11 años)</option>
+                <option value="12+ años">Adolescentes (12+ años)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Tarjetas de Alojamientos Familiares -->
+          <div class="section-block-header">
+            <h2>Alojamientos Verificados para Familias</h2>
+          </div>
+          <div id="fam-lodging-grid" class="cards-grid" aria-live="polite"></div>
+
+          <!-- Actividades según Edad -->
+          <section class="panel-card" aria-labelledby="fam-activities-heading">
+            <div class="panel-header">
+              <div>
+                <h2 id="fam-activities-heading">Actividades Recomendadas por Edad</h2>
+                <p class="panel-sub">Filtra arriba por rango de edad y agrégalas directamente a tu plan diario.</p>
+              </div>
+            </div>
+            <div id="fam-activities-grid" class="activities-grid"></div>
+          </section>
+
+          <!-- Itinerario Familiar Editable -->
+          <section class="panel-card" aria-labelledby="fam-itinerary-heading">
+            <div class="panel-header">
+              <div>
+                <h2 id="fam-itinerary-heading">Itinerario Familiar Editable</h2>
+                <p class="panel-sub">Ajusta horarios, añade notas (ej. hora de siesta o merienda) o reordena tus actividades.</p>
+              </div>
+            </div>
+
+            <form id="fam-add-itin-form" class="inline-add-form" novalidate>
+              <input type="text" id="fam-itin-day" placeholder="Día (ej. Día 1 - 10:30 AM)" required>
+              <input type="text" id="fam-itin-title" placeholder="Actividad o descanso familiar..." required>
+              <button type="submit" class="btn btn-secondary btn-sm">+ Añadir al itinerario</button>
+            </form>
+            <span class="error-msg" id="fam-itin-err"></span>
+
+            <ul id="fam-itinerary-list" class="editable-list"></ul>
+          </section>
+        </div>
+
+        <!-- Columna Lateral: Asistente de IA Simulado (Familias) -->
+        <aside class="ai-sidebar" aria-labelledby="ai-fam-title">
+          <div class="ai-card">
+            <div class="ai-badge-row">
+              <span class="ai-tag">🤖 Simulación de IA · Planificador Familiar</span>
+            </div>
+            <h2 id="ai-fam-title">Asistente de Actividades Infantiles</h2>
+            <p class="ai-intro">Cuéntanos las edades de tus hijos y el ritmo deseado para sugerirte actividades seguras y educativas.</p>
+
+            <form id="ai-fam-form" class="ai-form" novalidate>
+              <div class="form-group">
+                <label for="ai-fam-age-select">Rango de edad principal</label>
+                <select id="ai-fam-age-select">
+                  <option value="0-5 años">0 a 5 años (Ritmo suave y seguro)</option>
+                  <option value="6-11 años">6 a 11 años (Exploración y juego)</option>
+                  <option value="12+ años">12+ años (Aventura moderada)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="ai-fam-pace">Preferencia del entorno</label>
+                <select id="ai-fam-pace">
+                  <option value="naturaleza">Contacto con animales y granja</option>
+                  <option value="agua">Playa calma o piscina</option>
+                  <option value="cultural">Talleres interactivos y museos</option>
+                </select>
+              </div>
+              <button type="submit" class="btn btn-primary btn-full">Sugerir plan familiar</button>
+            </form>
+
+            <div id="ai-fam-output" class="ai-result-box" hidden></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         PANTALLA 3: VIAJEROS INDEPENDIENTES
+         ====================================================================== -->
+    <section id="view-independientes" class="view-section" hidden aria-labelledby="heading-independientes">
+      <div class="segment-banner">
+        <div class="container banner-flex">
+          <div>
+            <span class="segment-pill">Modo Independiente · Rutas Flexibles y Control Financiero</span>
+            <h1 id="heading-independientes">Diseña tu propia ruta y controla cada sol</h1>
+            <p>Explora destinos según tus intereses personales, personaliza paradas por día y registra tus gastos en tiempo real.</p>
+          </div>
+          <div class="banner-counters">
+            <div class="counter-box">
+              <strong id="ind-balance-banner">S/ 1,200</strong>
+              <span>Saldo disponible</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container workspace-layout">
+        <div class="primary-column">
+          <!-- Filtros por Intereses -->
+          <div class="interest-bar" role="group" aria-label="Filtrar destinos por interés">
+            <span class="interest-label">Explorar por interés:</span>
+            <button type="button" class="interest-chip active" data-interest="todos">Todos</button>
+            <button type="button" class="interest-chip" data-interest="Trekking">🥾 Trekking</button>
+            <button type="button" class="interest-chip" data-interest="Gastronomía">🍲 Gastronomía</button>
+            <button type="button" class="interest-chip" data-interest="Cultura Viva">🏛 Cultura Viva</button>
+            <button type="button" class="interest-chip" data-interest="Fotografía">📷 Fotografía</button>
+          </div>
+
+          <!-- Tarjetas de Destinos Independientes -->
+          <div id="ind-destinations-grid" class="cards-grid" aria-live="polite"></div>
+
+          <!-- Ruta Turística Editable -->
+          <section class="panel-card" aria-labelledby="ind-route-heading">
+            <div class="panel-header">
+              <div>
+                <h2 id="ind-route-heading">Mi Ruta Turística Personalizada</h2>
+                <p class="panel-sub">Edita nombres de paradas, sube o baja el orden de visita, o elimina tramos con total libertad.</p>
+              </div>
+            </div>
+
+            <form id="ind-add-stop-form" class="inline-add-form" novalidate>
+              <input type="text" id="ind-stop-place" placeholder="Nueva parada (ej. Mirador de Yanahuara)" required>
+              <input type="number" id="ind-stop-cost" placeholder="Costo est. (S/)" min="0" required>
+              <button type="submit" class="btn btn-secondary btn-sm">+ Agregar parada</button>
+            </form>
+            <span class="error-msg" id="ind-stop-err"></span>
+
+            <ol id="ind-route-list" class="editable-list numbered-list"></ol>
+          </section>
+
+          <!-- Panel de Presupuesto y Registro de Gastos -->
+          <section class="panel-card" aria-labelledby="ind-budget-heading">
+            <div class="panel-header">
+              <div>
+                <h2 id="ind-budget-heading">Control de Presupuesto y Gastos</h2>
+                <p class="panel-sub">Supervisa tu límite total en soles y registra tus consumos del viaje.</p>
+              </div>
+              <div class="budget-limit-control">
+                <label for="ind-total-budget">Presupuesto total (S/):</label>
+                <input type="number" id="ind-total-budget" value="1200" min="50" step="10">
+              </div>
+            </div>
+
+            <!-- Barra Visual de Presupuesto -->
+            <div class="budget-summary-box">
+              <div class="budget-metrics">
+                <div><span>Presupuesto:</span> <strong id="metric-total">S/ 1,200.00</strong></div>
+                <div><span>Gastado:</span> <strong id="metric-spent" class="text-accent">S/ 0.00</strong></div>
+                <div><span>Restante:</span> <strong id="metric-remaining">S/ 1,200.00</strong></div>
+              </div>
+              <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="budget-progressbar">
+                <div class="progress-fill" id="budget-progress-fill" style="width: 0%;"></div>
+              </div>
+            </div>
+
+            <!-- Formulario de Registro de Gastos -->
+            <form id="ind-expense-form" class="expense-form" novalidate>
+              <input type="text" id="exp-desc" placeholder="Concepto (ej. Boleto bus, Almuerzo menú)" required>
+              <select id="exp-cat">
+                <option value="Transporte">Transporte</option>
+                <option value="Alimentación">Alimentación</option>
+                <option value="Alojamiento">Alojamiento</option>
+                <option value="Entradas / Tours">Entradas / Tours</option>
+              </select>
+              <input type="number" id="exp-amount" placeholder="Monto (S/)" min="1" step="0.5" required>
+              <button type="submit" class="btn btn-primary btn-sm">Registrar gasto</button>
+            </form>
+            <span class="error-msg" id="exp-err"></span>
+
+            <ul id="ind-expenses-list" class="expenses-list"></ul>
+          </section>
+        </div>
+
+        <!-- Columna Lateral: Asistente de IA Simulado (Viajeros Independientes) -->
+        <aside class="ai-sidebar" aria-labelledby="ai-ind-title">
+          <div class="ai-card">
+            <div class="ai-badge-row">
+              <span class="ai-tag">🤖 Simulación de IA · Generador de Rutas</span>
+            </div>
+            <h2 id="ai-ind-title">Arquitecto de Rutas a Medida</h2>
+            <p class="ai-intro">Elige tu estilo de exploración y duración para generar una ruta paso a paso que puedes aceptar o modificar.</p>
+
+            <form id="ai-ind-form" class="ai-form" novalidate>
+              <div class="form-group">
+                <label for="ai-ind-interest">Enfoque principal</label>
+                <select id="ai-ind-interest">
+                  <option value="Trekking">Trekking y montaña</option>
+                  <option value="Gastronomía">Ruta gastronómica regional</option>
+                  <option value="Cultura Viva">Historia y cultura viva</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="ai-ind-days">Duración estimada</label>
+                <select id="ai-ind-days">
+                  <option value="2">2 días intensivos</option>
+                  <option value="3" selected>3 días equilibrados</option>
+                </select>
+              </div>
+              <button type="submit" class="btn btn-primary btn-full">Generar ruta personalizada</button>
+            </form>
+
+            <div id="ai-ind-output" class="ai-result-box" hidden></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pie de página -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-inner">
+      <div>
+        <span class="brand-name">Travel<strong>Go</strong></span>
+        <p>Plataforma de planificación turística centrada en el usuario · Precios referenciales en Soles (PEN).</p>
+      </div>
+      <div class="footer-note">
+        <span>Las sugerencias de IA son simulaciones interactivas explicables bajo control del usuario.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./script.js"></script>
+</body>
+</html>
